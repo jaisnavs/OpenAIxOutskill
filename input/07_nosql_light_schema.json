@@ -1,0 +1,23 @@
+{
+  "database": "mongodb",
+  "level": "light",
+  "use_case": "simple notes app",
+  "collections": [
+    {
+      "name": "notes",
+      "estimated_documents": 15000,
+      "document_shape": {
+        "_id": "ObjectId",
+        "user_id": "ObjectId",
+        "title": "string",
+        "body": "string",
+        "tags": ["string"],
+        "created_at": "date"
+      },
+      "indexes": [
+        {"keys": {"user_id": 1}},
+        {"keys": {"created_at": -1}}
+      ]
+    }
+  ]
+}

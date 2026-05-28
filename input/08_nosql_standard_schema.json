@@ -1,0 +1,42 @@
+{
+  "database": "mongodb",
+  "level": "standard",
+  "use_case": "ecommerce product catalog",
+  "collections": [
+    {
+      "name": "products",
+      "estimated_documents": 2500000,
+      "document_shape": {
+        "_id": "ObjectId",
+        "name": "string",
+        "description": "string",
+        "category": "string",
+        "brand": "string",
+        "price_cents": "number",
+        "status": "string",
+        "created_at": "date"
+      },
+      "indexes": [
+        {"keys": {"category": 1}},
+        {"keys": {"brand": 1}},
+        {"keys": {"created_at": -1}}
+      ]
+    },
+    {
+      "name": "orders",
+      "estimated_documents": 4500000,
+      "document_shape": {
+        "_id": "ObjectId",
+        "user_id": "ObjectId",
+        "status": "string",
+        "total_cents": "number",
+        "items": "array",
+        "created_at": "date"
+      },
+      "indexes": [
+        {"keys": {"user_id": 1}},
+        {"keys": {"created_at": -1}}
+      ]
+    }
+  ]
+}
